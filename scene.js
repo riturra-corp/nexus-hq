@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
-const statusColors = {running:'#54ffbb', blocked:'#ff5577', idle:'#93a7bf', review:'#ffc35f', ready:'#5cdcff', todo:'#aa91fd'};
 const clamp = THREE.MathUtils.clamp;
 const vec = (x,y,z) => new THREE.Vector3(x,y,z);
 
@@ -180,32 +179,7 @@ export function station(index,agent,map) {
     pulse = mesh(root,new THREE.SphereGeometry(.091,10,8),new THREE.MeshBasicMaterial({color:0xffffff}),0,0,0);
     glow(pulse,map,color,0,0,0,.95,1);
   }
-  return {root,pod,head,hands,display,scan,aura,curve,pulse,anchor:pod.localToWorld(vec(0,2.62,.42)),color};
-}
-
-// Search alternating lanes around each projected anchor. Eight 26px chips
-// always fit in a 500px viewport, even when the camera lines them up.
-function placeLabels(pods,camera,width,height,selected) {
-  const used = [];
-  const w = clamp(Math.floor((width-32)/3),86,132);
-  for(const p of pods) {
-    const point = p.anchor.clone().project(camera);
-    const x = clamp(Math.round((point.x+1)*width/2-w/2),6,width-w-6);
-    const top = Math.round((1-point.y)*height/2)-26;
-    let y = clamp(top,6,height-32);
-    const free = y => used.every(pos => Math.abs(pos.x-x)>=w+4 || Math.abs(pos.y-y)>=30);
-    for(let step=1;!free(y);step++) {
-      const dy = Math.ceil(step/2)*30*(step%2?-1:1);
-      y = clamp(clamp(top,6,height-32)+dy,6,height-32);
-    }
-    used.push({x,y});
-    const b = p.button;
-    b.style.width = `${w}px`;
-    b.style.transform = `translate(${x}px,${y}px)`;
-    b.style.borderColor = p.id===selected ? p.color : `color-mix(in srgb, ${p.color} 55%, transparent)`;
-    b.style.background = p.id===selected?'#223650':'#08111ff2';
-    b.setAttribute('aria-pressed',String(p.id===selected));
-  }
+  return {root,pod,head,hands,display,scan,aura,curve,pulse,color};
 }
 
 export function mount(container,agents,onPick) {
@@ -240,7 +214,6 @@ export function mount(container,agents,onPick) {
     target.y=selected?1.3:.57;
     for(const p of pods){
       const hide=selected && selected!==p.id;
-      p.button.style.opacity=hide?'0':'1';p.button.style.pointerEvents=hide?'none':'auto';p.button.tabIndex=hide?-1:0;
       p.root.visible=!hide;
     }
     const scale = Math.min(width/15.8,height/12.35)*zoom;
@@ -249,7 +222,6 @@ export function mount(container,agents,onPick) {
     camera.position.set(23*Math.sin(angle),selected?10:20,23*Math.cos(angle)).add(target);
     camera.lookAt(target);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    if(width>=150 && height>=260) placeLabels(pods,camera,width,height,selected);
   }
   function release(root) {
     root.removeFromParent();
@@ -266,9 +238,6 @@ export function mount(container,agents,onPick) {
     for(const p of pods){
       const on=!id||p.id===id;
       p.display.visible=on;
-      p.button.dataset.lit=String(on);
-      p.button.style.filter=on?'none':'grayscale(1) brightness(.68)';
-      p.button.style.boxShadow=on?`0 0 16px ${p.color}80`:'none';
       p.root.traverse(o=>{
         if(o.isSprite){o.visible=on;return}
         const m=o.material;if(!m)return;
@@ -288,33 +257,16 @@ export function mount(container,agents,onPick) {
   function update(list,active=list.find(a=>a.status==='running')?.id??null) {
     const count = Math.min(8,list.length);
     while(pods.length>count) {
-      const p = pods.pop();
-      release(p.root); p.button.remove();
+      release(pods.pop().root);
     }
     list.slice(0,count).forEach((agent,i) => {
       let p = pods[i];
       if(!p || p.color!==agent.color) {
-        const button = p?.button || document.createElement('button');
         if(p) release(p.root);
-        else {
-          button.type='button';
-          button.style.cssText='position:absolute;left:0;top:0;height:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid;border-radius:8px;padding:0 9px;box-shadow:0 4px 12px #0007;font:600 12px system-ui;color:#eef6ff;cursor:pointer;white-space:nowrap';
-          const dot = document.createElement('span');
-          dot.style.cssText='flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor';
-          const label = document.createElement('span');
-          label.style.cssText='overflow:hidden;text-overflow:ellipsis';
-          button.append(dot,label);
-          button.onclick = () => onPick(pods[i].id);
-          container.append(button);
-        }
-        p = pods[i] = {...station(i,agent,map),button};
+        p = pods[i] = station(i,agent,map);
         scene.add(p.root);
       }
       p.id = agent.id; p.status = agent.status;
-      p.button.firstChild.style.color = statusColors[p.status];
-      p.button.lastChild.textContent = agent.name;
-      p.button.title = `${agent.name} · ${p.status==='running'?'En demostración':'Explorar'}`;
-      p.button.setAttribute('aria-label',p.button.title);
     });
     if(active!==working){working=active;if(active)focus(active);else reset()}else{illuminate(selected||working);view()}
   }
@@ -343,7 +295,7 @@ export function mount(container,agents,onPick) {
     const bounds = canvas.getBoundingClientRect();
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height),camera);
-    const hit = ray.intersectObjects(pods.map(p=>p.pod),true)[0];
+    const hit = ray.intersectObjects(pods.filter(p=>p.root.visible).map(p=>p.pod),true).find(hit=>!hit.object.isSprite);
     if(!hit) return;
     let node = hit.object;
     while(node && !pods.some(p=>p.pod===node)) node=node.parent;

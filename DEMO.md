@@ -1,6 +1,6 @@
 # Nexus HQ · Recorrido en 30 segundos
 
-[Abre la oficina interactiva](https://riturra-corp.github.io/nexus-hq/). Elige una estación o avanza con **Ver a…**. Arrastra para girar, usa la rueda para acercarte y pulsa **Vista general** para volver.
+[Abre la oficina interactiva](https://riturra-corp.github.io/nexus-hq/). Toca un robot, haz clic en su estación o elige su nombre en el panel del equipo. También puedes avanzar con **Ver a…**. Arrastra para girar, usa la rueda para acercarte y pulsa **Vista general** para volver.
 
 | Tiempo | Qué mostrar | Qué contar |
 |---|---|---|
