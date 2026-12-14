@@ -1,0 +1,11 @@
+{
+  "idempotency_key": "nexuslauncher/prop-segundo-cerebro/v1",
+  "family": "smart_mesh",
+  "model_version": "Nexus-v2.0-20260801",
+  "quad": false,
+  "face_limit": 8000,
+  "texture": true,
+  "delight": true,
+  "symmetry": true,
+  "prompt_text": "Single isolated hard-surface sci-fi containment frame prop for an operations room, real-world scale in metres (1 unit = 1 m), centred in X and Z with its lowest point resting at y = 0, front facing +Z. Two parts only. Part 1, base: a low annular octagonal armoured base ring, outer diameter 5.2 m, height 0.55 m, with a large circular through-hole through the centre of at least 3.6 m diameter open all the way down to the floor, completely empty hole, no platform, no disc, no floor cap filling it; bevelled dark gunmetal armour plates, gold trim, small cyan light strips around the outer rim, and a dark front nameplate on the +Z face reading SECOND BRAIN with SB-01 below it. Part 2, hoop: one vertical circular ring in the X-Y plane, centre at (0, 1.9, 0), inner radius 1.95 m, tube thickness 0.28 m, outer radius 2.23 m, total height 4.1 m, lower part of the ring sinking into the base pilasters; segmented dark gunmetal mechanical ring with cyan glowing light strips on its inner face and small gold fasteners. The entire centre is empty: nothing inside a vertical cylinder of radius 1.95 m around the central axis, no sphere, no ball, no core, no glass, no inner decorative rings, no cables crossing the opening. Clean compact silhouette readable from 12 m. Mid-value materials that read against a near-black navy background: dark steel-blue and gunmetal body, light grey chamfered edges, one saturated cyan accent light trim as a separate flat colour region, small gold details, never near-black. Flat even albedo, no baked lighting, no ambient occlusion in the texture, no emissive glow baked in. No people, no characters, no cables on the floor, no ground plane, no room, no backdrop, no cast shadow."
+}
