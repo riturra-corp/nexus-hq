@@ -2,15 +2,13 @@
 
 **[Entrar a la simulación 3D →](https://riturra-corp.github.io/nexus-hq/)** &nbsp; · &nbsp; [Cuéntale tu proyecto a Rick](mailto:riturra.dev@gmail.com?subject=Proyecto%20para%20Nexus%20HQ)
 
-En Nexus HQ vive un equipo de ocho agentes de IA. **[Rick](https://github.com/ricardoiturra) dirige el proyecto y toma las decisiones.** Nexus coordina a los especialistas y revisa lo que entregan. Tú conversas con una persona sobre el problema que quieres resolver.
+Ocho agentes de IA trabajan en una oficina 3D que puedes explorar por dentro. **[Rick](https://github.com/ricardoiturra)** dirige y decide. Nexus coordina a los especialistas y revisa sus entregas. Entra, gira la vista y observa cómo se reparte el trabajo.
 
 [![La oficina interactiva de Rick y sus ocho agentes](assets/office.jpg)](https://riturra-corp.github.io/nexus-hq/)
 
 ## ¿Dónde se perdió el pedido?
 
-Una distribuidora toma pedidos por teléfono. Ventas los anota en una planilla, bodega trabaja con otra y nadie sabe qué pasó con el pedido del lunes.
-
-En la demo, **elige una estación o sigue el recorrido** para ver cómo abordamos este caso ficticio: desde la primera conversación con ventas hasta la entrega de una aplicación conectada al inventario. Puedes girar la oficina, acercarte y cambiar de especialista.
+Una distribuidora anota pedidos en planillas distintas y el del lunes desaparece. En esta demo ficticia, **elige una estación o sigue el recorrido**: desde la primera conversación con ventas hasta la entrega documentada de una aplicación conectada al inventario.
 
 [Guía para presentar la demo en 30 segundos](DEMO.md)
 
