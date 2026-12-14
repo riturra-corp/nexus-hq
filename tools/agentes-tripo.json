@@ -1,0 +1,91 @@
+{
+  "_nota": "Contrato de assets NexusLauncher. Prompts canónicos: no editar el SUFIJO. Los usa Pacman para generar 8 cuerpos en Tripo. El rig NO viene de Tripo: se aplica en Blender con tools/rig-soldier.py (armature canónico de 15 huesos).",
+  "_presupuesto": {
+    "tris_por_cuerpo_lod0": 12000,
+    "tris_por_cuerpo_lod1": 3000,
+    "peso_glb_final_todos": "2500000 bytes",
+    "textura": "atlas 2048 webp q80 compartida, 1 sola imagen",
+    "materiales": "1 atlas + 1 material base; el acento emisivo se tiñe en runtime (clone + emissive)"
+  },
+  "sufijo": " Full-body stylised game character, standing in a strict T-pose: arms straight out horizontally along the X axis at shoulder height, palms facing down, fingers together and straight, legs straight and shoulder-width apart, feet flat on the ground, facing front. Single character only. Clean 1.8 m humanoid proportions, head 1/7.5 of height. Neutral mid-value palette that reads against a very dark navy background: light base colour with one saturated accent, dark value only for separation lines, never near-black. Flat even albedo, no baked-in lighting or shadows, no ambient occlusion in the texture. Compact silhouette readable at 12 m. No base, no pedestal, no ground, no shadow catcher, no props held in hands, no text, no logo, no weapon, no cape, no extra limbs, no second character, no character sheet.",
+  "negativo": "text, logo, watermark, base, pedestal, ground plane, baked shadows on body, multiple characters, extra arm, extra fingers, cape, weapon in hand, black body, dark silhouette, front back view sheet, chibi, deformed hands, asymmetric pose, sitting, action pose",
+  "tripo_params": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": false,
+    "face_limit": 12000,
+    "texture": true,
+    "delight": true,
+    "symmetry": true
+  },
+  "export_params": {
+    "format": "glb",
+    "texture_size": 1024
+  },
+  "agentes": [
+    {
+      "slug": "nexus",
+      "nombre": "Nexus",
+      "color": "#ffffff",
+      "rol": "Dirección técnica",
+      "idempotency_key": "nexuslauncher/agente-nexus/v1",
+      "prompt": "Tall slim commander of an AI operations team: high-collar sleeveless long coat cut at the knee with a straight hem, closed front, straight narrow trousers, chunky flat boots, one short antenna at the right temple and a small circular light on the left chest. Pristine white and light grey armour panels with cyan #22D3EE accent seams along collar, cuffs and boot soles, no printed graphics."
+    },
+    {
+      "slug": "pulse",
+      "nombre": "Pulse",
+      "color": "#ffce24",
+      "rol": "Marketing, ventas e inteligencia comercial",
+      "idempotency_key": "nexuslauncher/agente-pulse/v1",
+      "prompt": "Energetic rounded-shouldered salesperson, slightly shorter than the others: cropped bomber jacket with wide collar over a high-neck shirt, tapered trousers, single-ear headset over the left ear, a slim rectangular tablet strapped to the outside of the left forearm. Bright warm yellow #FFCE24 jacket over light grey trousers with navy trim, no printed numbers."
+    },
+    {
+      "slug": "pixel",
+      "nombre": "Pixel",
+      "color": "#ff53ba",
+      "rol": "Aplicaciones móviles y de escritorio",
+      "idempotency_key": "nexuslauncher/agente-pixel/v1",
+      "prompt": "Compact mobile-app developer: oversized hoodie with the hood down and a deep front pocket, baggy shorts over leggings, chunky platform sneakers, big round AR glasses with thin dark frames resting straight. Magenta #FF53BA hoodie with off-white shorts and dark grey shoes, one wide pale band across the chest, no printed graphics."
+    },
+    {
+      "slug": "flux",
+      "nombre": "Flux",
+      "color": "#5de03a",
+      "rol": "Desarrollo Laravel",
+      "idempotency_key": "nexuslauncher/agente-flux/v1",
+      "prompt": "Relaxed back-end developer: open short-sleeved shirt with rolled cuffs over a plain tee, straight work trousers, low sneakers, two shoulder straps of a slim backpack visible over the shirt. Grass green #5DE03A shirt over pale sand trousers with charcoal shoes, no printed graphics."
+    },
+    {
+      "slug": "vector",
+      "nombre": "Vector",
+      "color": "#368cff",
+      "rol": "APIs e integraciones",
+      "idempotency_key": "nexuslauncher/agente-vector/v1",
+      "prompt": "Sharp angular systems engineer: athletic build, high-neck fitted jacket with a diagonal zip and a narrow utility harness across the chest, cargo trousers with slim shin guards, a visor band across the eyes with no visible eyes. Cobalt blue #368CFF jacket with silver-grey trousers and dark trim, angular shoulder line for silhouette, no printed graphics."
+    },
+    {
+      "slug": "atlas",
+      "nombre": "Atlas",
+      "color": "#995529",
+      "rol": "Infraestructura y observabilidad",
+      "idempotency_key": "nexuslauncher/agente-atlas/v1",
+      "prompt": "Broad heavy-set infrastructure operator: thick padded vest with a high collar over long sleeves, wide work trousers tucked into tall reinforced boots, a wide tool belt at the waist, forearms slightly thicker than the rest of the crew. Copper brown #995529 vest over dark grey sleeves and trousers with warm leather belt, no printed graphics."
+    },
+    {
+      "slug": "cipher",
+      "nombre": "Cipher",
+      "color": "#ff3128",
+      "rol": "CI/CD y seguridad",
+      "idempotency_key": "nexuslauncher/agente-cipher/v1",
+      "prompt": "Lean security operator: fitted tactical jacket with raised hood folded back at the neck, layered shoulder plates, fingerless gloves, straight reinforced trousers, single chest strap. Crimson red #FF3128 jacket with matte black trousers and gloves, a pale grey stripe along the outer arm and trouser seam, closed face stance, no printed graphics."
+    },
+    {
+      "slug": "echo",
+      "nombre": "Echo",
+      "color": "#a06aff",
+      "rol": "Documentación técnica",
+      "idempotency_key": "nexuslauncher/agente-echo/v1",
+      "prompt": "Slender documentation specialist: long open duster reaching mid-calf with a wide hem, high-neck tunic underneath, straight loose trousers, simple flat shoes, a long thin scarf that hangs straight down the front, a slim rectangular slate strapped flat to the outside of the right forearm. Violet #A06AFF duster over off-white tunic and dark trousers, no printed graphics."
+    }
+  ]
+}

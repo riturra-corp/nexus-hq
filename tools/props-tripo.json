@@ -1,0 +1,53 @@
+{
+  "_nota": "Contrato de props para NexusLauncher. Lo usa Pacman tras el ok de créditos de Rick. Params de Tripo + sufijo canónico + negativos + cotas que debe cumplir cada pieza al importar (mismas que la pieza procedural que reemplaza).",
+  "_presupuesto": {
+    "tris_por_pieza": 6000,
+    "peso_glb": "800000 bytes",
+    "textura": "atlas 1024, 1 imagen, sin AO horneado",
+    "materiales": 3,
+    "servido": "assets/props.glb por HTTP; NO en base64 (la escena ya carga por http y el fallback procedural queda si falla)"
+  },
+  "_aceptacion": [
+    "Cada GLB medido: <= 6000 tris, <= 800 KB, <= 3 materiales, 1 imagen <= 1024",
+    "Cotas iguales a la pieza procedural que reemplaza (tabla por pieza)",
+    "No tapa aros, listón dorsal, corona ni portales (legibles a 12 m)",
+    "El acento de color va en un material/región separada para teñirlo por agente en runtime",
+    "Entra detrás de __props(false) para apagarlo sin recompilar; @desarrollador-senior mide fps en el tablet",
+    "Con 8 agentes no baja de los 34 fps actuales; backdrop sin aditivo ni transparencia"
+  ],
+  "sufijo": " Single isolated hard-surface prop for a sci-fi operations room, real-world scale in metres (1 unit = 1 m), centred on the origin in X and Z with its lowest point resting exactly at y = 0, front of the object facing +Z. Clean compact silhouette readable from 12 m. Mid-value neutral materials that read against a near-black navy background: dark steel-blue body, light grey chamfered edges, one saturated accent trim as a separate flat colour region, never near-black. Flat even albedo, no baked lighting, no ambient occlusion in the texture, no emissive glow baked in. No text, no logo, no letters, no numbers, no people, no characters, no cables on the floor, no ground plane, no room, no backdrop, no cast shadow.",
+  "negativo": "text, letters, numbers, logo, watermark, person, character, chair, ground plane, floor, room, backdrop, photorealistic photo, baked shadows, ambient occlusion, harsh highlights, emissive screen glow, cables, clutter, multiple objects, extra copies, floating parts, broken symmetry, cropped edges",
+  "tripo_params": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": false,
+    "face_limit": 6000,
+    "texture": true,
+    "delight": true,
+    "symmetry": true
+  },
+  "export_params": {
+    "format": "glb",
+    "texture_size": 1024
+  },
+  "piezas": [
+    {
+      "slug": "estacion",
+      "nombre": "Estación de trabajo",
+      "lote": 1,
+      "idempotency_key": "nexuslauncher/prop-estacion/v1",
+      "cotas_m": { "ancho": 2.52, "alto": 2.18, "fondo": 1.02, "frente": "+Z" },
+      "reemplaza": "pod.backplane + terminales + monitores + racks (bloques de station() en scene-wallpaper.js)",
+      "prompt": "Sci-fi operations workstation console seen from the front: a wide desk 2.5 m wide, 1.0 m deep and 1.15 m tall with a thin chamfered top slab, a raised back panel 2.1 m tall carrying two blank 1.0 m wide flat screens angled slightly toward the operator, a slim control deck strip across the front edge of the desk, and two vertical side racks with horizontal vents. Industrial heavy-duty design, dark steel-blue matte body panels, light grey chamfered edge highlights, one bright accent trim strip running along the desk front edge and around the screen bezels, screens a flat dark matte surface with no image. Empty desk surface, no keyboard, no chair, no sword, no weapon."
+    },
+    {
+      "slug": "base",
+      "nombre": "Base / plataforma",
+      "lote": 1,
+      "idempotency_key": "nexuslauncher/prop-base/v1",
+      "cotas_m": { "ancho": 3.68, "alto": 0.34, "fondo": 3.68, "frente": "+Z" },
+      "reemplaza": "los tres cilindros octogonales de la plataforma del pod (shell) en station()",
+      "prompt": "Octagonal sci-fi floor platform: a flat octagonal dais 3.7 m across and 0.34 m tall, two bevelled steps, a recessed channel around the upper rim, subtle panel seams on the flat top, matte dark steel-blue body with one light accent trim ring on the outer rim. Completely empty top surface, no console, no figure, no cables, no markings."
+    }
+  ]
+}
