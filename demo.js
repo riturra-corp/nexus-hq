@@ -21,6 +21,6 @@ function select(i){
  $('next').textContent=i===7?'Volver a la oficina ↺':`Ver a ${roster[i+1][0]} →`
  if(scene){scene.update(team(i));if(i<0)scene.reset()}
 }
-function team(i){return roster.map(([name,color],j)=>({id:name,name,color,status:i===j?'running':'idle'}))}
+function team(i){return roster.map(([name,color,role],j)=>({id:name,name,color,role,status:i===j?'running':'idle'}))}
 $('next').onclick=()=>select(index===7?-1:index+1);$('home').onclick=()=>select(-1);select(-1)
 try{const {mount}=await import('./scene.js');scene=mount($('map'),team(index),id=>select(roster.findIndex(a=>a[0]===id)));$('map').dataset.ready='true'}catch{ $('map').parentElement.style.display='none';document.querySelector('aside').prepend(Object.assign(document.createElement('p'),{textContent:'Vista 3D no disponible. Puedes recorrer el caso con los botones del equipo.'}));document.querySelector('main').style.display='block'}

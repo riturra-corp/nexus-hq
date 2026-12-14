@@ -201,6 +201,22 @@ export function mount(container,agents,onPick) {
   const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,95);
   const map = haloTexture();
   const pods = [];
+  const tip=document.createElement('div');
+  tip.setAttribute('role','tooltip');
+  Object.assign(tip.style,{position:'absolute',pointerEvents:'none',opacity:'0',visibility:'hidden',transition:'opacity .12s',background:'#0a1524f2',border:'1px solid #37506b',borderRadius:'8px',padding:'7px 10px',font:'600 12px system-ui',color:'#eef6ff',whiteSpace:'nowrap',boxShadow:'0 6px 18px #0009',zIndex:'5'});
+  const tipName=document.createElement('div'),tipRole=document.createElement('div');
+  tipRole.style.cssText='font:400 11px ui-monospace,monospace;color:#9fb6cf;margin-top:2px';
+  tip.append(tipName,tipRole);container.append(tip);
+  let hover=null;
+  function hitPod(e){
+    const bounds=canvas.getBoundingClientRect();
+    const ray=new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height),camera);
+    const hit=ray.intersectObjects(pods.filter(p=>p.root.visible).map(p=>p.pod),true).find(h=>!h.object.isSprite);
+    let node=hit?.object;
+    while(node && !pods.some(p=>p.pod===node)) node=node.parent;
+    return node?pods.find(p=>p.pod===node).id:null;
+  }
   let width,height,selected,angle=.24,zoom=1;
   function frame() {
     width = Math.max(1,container.clientWidth);
@@ -266,7 +282,7 @@ export function mount(container,agents,onPick) {
         p = pods[i] = station(i,agent,map);
         scene.add(p.root);
       }
-      p.id = agent.id; p.status = agent.status;
+      p.id = agent.id; p.status = agent.status; p.name = agent.name; p.role = agent.role ?? '';
     });
     if(active!==working){working=active;if(active)focus(active);else reset()}else{illuminate(selected||working);view()}
   }
@@ -280,10 +296,17 @@ export function mount(container,agents,onPick) {
   let drag;
   canvas.onpointerdown = e => {
     canvas.setPointerCapture(e.pointerId);
+    hover=null; tip.style.visibility='hidden';
     drag = {x:e.clientX,y:e.clientY,angle}; canvas.style.cursor='grabbing';
   };
   canvas.onpointermove = e => {
-    if(!drag) return;
+    if(!drag) {
+      hover = e.pointerType==='touch' ? null : hitPod(e);
+      if(!hover) tip.style.visibility='hidden';
+      canvas.style.cursor = hover ? 'pointer' : 'grab';
+      return;
+    }
+    hover = null;
     angle = drag.angle-(e.clientX-drag.x)*.008;
     view();
   };
@@ -292,16 +315,11 @@ export function mount(container,agents,onPick) {
     const click = Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5;
     drag=null; canvas.style.cursor='grab';
     if(!click) return;
-    const bounds = canvas.getBoundingClientRect();
-    const ray = new THREE.Raycaster();
-    ray.setFromCamera(new THREE.Vector2(2*(e.clientX-bounds.left)/bounds.width-1,1-2*(e.clientY-bounds.top)/bounds.height),camera);
-    const hit = ray.intersectObjects(pods.filter(p=>p.root.visible).map(p=>p.pod),true).find(hit=>!hit.object.isSprite);
-    if(!hit) return;
-    let node = hit.object;
-    while(node && !pods.some(p=>p.pod===node)) node=node.parent;
-    if(node) onPick(pods.find(p=>p.pod===node).id);
+    const id = hitPod(e);
+    if(id) onPick(id);
   };
-  canvas.onpointercancel = () => { drag=null; canvas.style.cursor='grab'; };
+  canvas.onpointercancel = () => { drag=null; hover=null; canvas.style.cursor='grab'; };
+  canvas.onpointerleave = () => { hover=null; tip.style.visibility='hidden'; };
   canvas.addEventListener('wheel',e => {
     e.preventDefault(); zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.72,4.5); view();
   },{passive:false});
@@ -329,6 +347,17 @@ export function mount(container,agents,onPick) {
         p.pulse.position.y=.24;
       }
     });
+    const p = hover && !drag && pods.find(p=>p.id===hover);
+    if(p) {
+      const point = p.pod.localToWorld(vec(0,2.95,.4)).project(camera);
+      const x = clamp((point.x+1)*width/2+16,8,Math.max(8,width-200));
+      const y = clamp((1-point.y)*height/2-46,8,Math.max(8,height-64));
+      tipName.textContent = p.name;
+      tipRole.textContent = p.role;
+      tip.style.borderColor = p.color;
+      tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+      tip.style.visibility='visible';tip.style.opacity = '1';
+    } else {tip.style.opacity='0';tip.style.visibility='hidden';}
     renderer.render(scene,camera);
     requestAnimationFrame(draw);
   }
